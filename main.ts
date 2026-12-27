@@ -1,1 +1,1 @@
-process.stdout.write(require('fs').readFileSync(0,'utf8').replace(/[^\n]*/g,l=>[...l].reverse().join``))
+process.stdout.end(`${require('fs').readFileSync(0)}`.replace(/[^\n]+/g,l=>[...l].reverse().join``))

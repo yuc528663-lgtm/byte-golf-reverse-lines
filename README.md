@@ -2,11 +2,14 @@
 
 Entry for the make.fun bounty `u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9` ($2).
 
-`main.ts` is 104 bytes. It reads all of stdin as UTF-8 and writes each
-line with its code points reversed, preserving line order, empty lines,
-and whether the input ends with a newline. The regex `/[^\n]*/g` matches
-each line without its `\n`, so newlines pass through untouched, a final
-partial line is still reversed, and `\r` counts as an ordinary character.
+`main.ts` is 100 bytes. It reads all of stdin as UTF-8 (the stdin buffer
+is coerced to a string by the template literal) and writes each line with
+its code points reversed via `process.stdout.end`, preserving line order,
+empty lines, and whether the input ends with a newline. The regex
+`/[^\n]+/g` matches each non-empty line without its `\n`, so newlines pass
+through untouched, a final partial line is still reversed, and `\r` and
+U+2028 count as ordinary characters. Spreading a line iterates code
+points, so astral characters (e.g. emoji) stay intact.
 
 ## Run it
 
